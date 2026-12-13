@@ -1,91 +1,71 @@
 ## Print Function:
 
-```
-print(anything) # //It prints the output on the screen
-
-
+```python
+print(anything) # It prints the output on the screen
 ```
 
 If we want to print a string, we have to put it in double/single quotes:
 
-```
+```python
 print("Aoa") 
-
-
 ```
 
 Each calls prints the text on a newline by default.
 If you want to print multiple words on the same line, you can use the end parameter:
 
-```
+```python
 print("Hi!", end=" ")
-print ("I am Ali") # ///This will print the text on same line
-
-
+print ("I am Ali") # This will print the text on same line
 ```
 
 ## Exit Function:
 
-```
-exit()     # ////It terminates the script/program
-
-
+```python
+exit()     # It terminates the script/program
 ```
 
 ## Mixing text and numbers in single output:
 
 We can mix numbers and text and print them at the same time, provided that they are separated by a comma:
 
-```
+```python
 print("I love ", "Allah the",1)
-
-
 ```
 
 And when we separate outputs by a comma, by default it puts one space between them.
 We can also use + to output multiple values but it doesn't put any space between them and the datatype of the output text should be syntactically correct:
 
-```
+```python
 print ("Ali" + " is" + "My name") # : This is correct
 print ("hi" + 425) # : Wrong
-
-
 ```
 
 ## Single output multiple times:
 
-```
-print("Ya Ali\n" * 200) # //It will print Ya Ali, 200 times. It works with other datatypes also.
-
-
+```python
+print("Ya Ali\n" * 200) # It will print Ya Ali, 200 times. It works with other datatypes also.
 ```
 
 ## Taking Input:
 
 We can take input using this function:
 
-```
-input("What's your name: ")  # //This text would be displayed before taking the input. It converts the input from the user to a string automatically
-
-
+```python
+input("What's your name: ")  # This text would be displayed before taking the input. It converts the input from the user to a string automatically
 ```
 
 To store it into a variable, just do:
 
-```
+```python
 name = input("What is your name : ")
-
-
 ```
 
 The input function returns that input which is stored in the variable as string.
 We can't pass more than one argument to input using the comma, but we can use plus for it:
 
-```
-input("hello", "How are you") # ////This is wrong
-input("hello" + "How are you") # ///This is correct
-
-
+```python
+input("hello", "How are you") # This is wrong
+input("hello" + "How are you") # This is correct
 ```
 
 ## Data Types:
@@ -94,10 +74,8 @@ In python, variables do not need to be declared separately. They are declared th
 So, in python we can declare variables without mentioning their data types. This thing is awesome as compared to cpp, where we have to mention the data type while declaring variables
 We can print the datatype of any variable using this syntax:
 
-```
+```python
 print (type(variable))
-
-
 ```
 
 Built-in data types:
@@ -106,7 +84,7 @@ Built-in data types:
 
 * `float` i.e, `x = 3.1`
 
-* `complex` i.e, `x = 4 + 2j` ///It consists of one real and the other imaginary part
+* `complex` i.e, `x = 4 + 2j` # It consists of one real and the other imaginary part
 
 * `bool` i.e, `x = True`
 
@@ -136,21 +114,17 @@ Built-in data types:
 
 ## Range:
 
-```
+```python
 for i in range(1, 11):
     print(i)
-
-
 ```
 
 The key gotcha: `range(start, stop)` is exclusive of stop, so to include 10 you must write `range(1, 11)`.
 If you just want to repeat something 10 times and don't care about the index value:
 
-```
+```python
 for _ in range(10):
     print("hello")
-
-
 ```
 
 This mirrors the C++ pattern `for (int i = 1; i <= 10; i++)` — Python's `range(1, 11)` is equivalent to `i < 11`, which is the same as `i <= 10`.
@@ -206,32 +180,26 @@ Note: Strings in Python are immutable, meaning none of these methods modify the 
 
 Decimal Precision (`:.nf`): Rounds floating-point numbers to $n$ decimal places.
 
-```
+```python
 pi = 3.14159
 print(f"Pi is approximately {pi:.2f}")  
 # Output: Pi is approximately 3.14
-
-
 ```
 
 Thousands Separator (`:,`): Adds a comma separator for readability.
 
-```
+```python
 population = 8000000
 print(f"City population: {population:,}")  
 # Output: City population: 8,000,000
-
-
 ```
 
 Percentage (`:%`): Multiplies by 100 and adds a % sign.
 
-```
+```python
 score = 0.856
 print(f"Score: {score:.1%}")  
 # Output: Score: 85.6%
-
-
 ```
 
 You can align text within a specific field width using alignment characters:
@@ -242,21 +210,17 @@ You can align text within a specific field width using alignment characters:
 
 * `^`: Centered
 
-```
+```python
 name = "Alice"
 print(f"{name:>10}")  # Right-aligned in a width of 10 -> '     Alice'
 print(f"{name:<10}")  # Left-aligned in a width of 10  -> 'Alice     '
 print(f"{name:^10}")  # Centered in a width of 10      -> '  Alice   '
-
-
 ```
 
 You can also specify a fill character right before the alignment symbol:
 
-```
+```python
 print(f"{name:*^10}")  # Centered, padded with '*' -> '**Alice***'
-
-
 ```
 
 If you need to display numbers in binary, hexadecimal, or octal formats:
@@ -267,13 +231,11 @@ If you need to display numbers in binary, hexadecimal, or octal formats:
 
 * `:o` – Octal
 
-```
+```python
 number = 255
 print(f"Binary: {number:b}")  # Output: Binary: 11111111
 print(f"Hex: {number:x}")     # Output: Hex: ff
 print(f"Octal: {number:o}")   # Output: Octal: 377
-
-
 ```
 
 Conversion flags force Python to use a specific built-in function on the object before formatting it:
@@ -284,46 +246,38 @@ Conversion flags force Python to use a specific built-in function on the object 
 
 * `!a`: Calls ascii() on the value.
 
-```
+```python
 text = "Hello"
 
 print(f"{text!s}")  # Output: Hello
 print(f"{text!r}")  # Output: 'Hello' (includes string quotes)
-
-
 ```
 
 When working with datetime objects, you can format them directly inside an f-string using format codes:
 
-```
+```python
 import datetime
 
 now = datetime.datetime(2026, 11, 3, 14, 30)
 
 print(f"Date: {now:%Y-%m-%d}")     # Output: Date: 2026-11-03
 print(f"Time: {now:%H:%M:%S}")     # Output: Time: 14:30:00
-
-
 ```
 
 ## round() method:
 
 Syntax:
 
-```
+```python
 round(x,y)
-
-
 ```
 
 This methods rounds 'x' to 'y' decimal places and returns the rounded value.
 Example:
 
-```
+```python
 print( round(3.124 + 2, 2) )
 # Output : 5.12
-
-
 ```
 
 ## Lists:
@@ -334,92 +288,74 @@ It's index, just like arrays starts from 0.
 And the last value of the list can be accessed using the -1 index and so on.
 But we here's the twist, you can print your entire list using the print function just as you print a simple variable:
 
-```
-print (list_name)    # ////Just like that
-
-
+```python
+print (list_name)    # Just like that
 ```
 
 We can append a list to a list just like we update any other variable of any datatype:
 
-```
-list_name = list_name + ["new", "things", "to", "the", "list"]  # //Pay attention to the fact that we are actually adding a list to a list
-
-
+```python
+list_name = list_name + ["new", "things", "to", "the", "list"]  # Pay attention to the fact that we are actually adding a list to a list
 ```
 
 ### 'append' method:
 
 We can use the append function to put anything at the end of the list and the append means that it does not erase the previous list, in fact, it adds something at the end of the existing list
 
-```
-list_name.append("new data")  # //But we can add only one item at a time
-list_name.append("something new", "everything new") # ///This will give us error
-
-
+```python
+list_name.append("new data")  # But we can add only one item at a time
+list_name.append("something new", "everything new") # This will give us error
 ```
 
 ### 'extend' method:
 
 In order to append multiple items in the list, we use the extend method. It is like adding a list to a list. It means that when we use extend method, we are actually passing the whole list as argument:
 
-```
-orders.extend (["Rasmalai", "Desi Ghee", "Pure Desi Yogurt"]) # ///Look at this, we passed a list, not a single item
-
-
+```python
+orders.extend (["Rasmalai", "Desi Ghee", "Pure Desi Yogurt"]) # Look at this, we passed a list, not a single item
 ```
 
 ### 'insert' method:
 
 If we want to put anything to a specific position (index) in a list. We use insert method. e.g,
 
-```
-orders.insert(0, 52) # ///It will add 52 to the 0th (first) index of the list and push other items one step ahead
-
-
+```python
+orders.insert(0, 52) # It will add 52 to the 0th (first) index of the list and push other items one step ahead
 ```
 
 ### 'clear' method:
 
 If we want to, for some reason, delete our entire list, we can just type:
 
-```
-orders.clear()   # //Where orders is our list name, it can be anything and clear is the method to wipe it all.
-
-
+```python
+orders.clear()   # Where orders is our list name, it can be anything and clear is the method to wipe it all.
 ```
 
 ### 'remove' method:
 
 To delete something specific from the list, we use this method. But, in order to remove that thing, we must explicitly provide the exact value of that thing;
 
-```
+```python
 orders = ["list", 23, "hi"]
-orders.remove("list")   # ///It will remove "list" from this list.
-orders.remove(34)       # ///This will give us an error because 34 does not exist in the list
-
-
+orders.remove("list")   # It will remove "list" from this list.
+orders.remove(34)       # This will give us an error because 34 does not exist in the list
 ```
 
 ### 'pop' method:
 
 This method is used to remove items from the list using their index numbers:
 
-```
-orders.pop(1)    # ///This will remove the item present on index 1, which is 2nd item. 
-
-
+```python
+orders.pop(1)    # This will remove the item present on index 1, which is 2nd item. 
 ```
 
 Fun Fact! It doesn't just delete that thing from the index, it also returns it. Which means, if we delete anything from the list using pop, we can also print it to make sure that we have deleted the right thing, or you can use it for some other purpose, I DON'T KNOW!!
 
-```
+```python
 orders = ["list", 23, "hi"]
 print(orders.pop(0)) 
 # Result:
 # list
-
-
 ```
 
 ### List Comprehension:
@@ -441,70 +377,54 @@ Why do we use it?
 
 Syntax:
 
-```
+```python
 [expression for item in group]
-
-
 ```
 
-Example:
+Example: 
 
-```
+```python
 print([n*n for n in range(0,6)])
 #Here n*n is appended to the list after each iteration, which we are going to print
-
-
 ```
 
 Position matters: 'if' at the end filters. 'if/else' at the front chooses:
 
-```
+```python
 [expression for item in group if condition]
-
-
 ```
 
-Example:
+Example: 
 
-```
+```python
 print([eve for eve in range(1, 11) if eve%2 == 0])
 #Even numbers between 1 and 11 (11 excluded)
-
-
 ```
 
-```
+```python
 [a_if_true if condition else b_if_false for item in group]
-
-
 ```
 
-Example:
+Example: 
 
-```
+```python
 print([f"{num} is even" if num%2 == 0 else f"{num} is odd" for num in range(1, 11)])
-
-
 ```
 
 If Expression is in the form of loop:
 
-```
+```python
 print( [[row * col for col in range(1, 4)] for row in range(1, 4)] )
 [[row * col for col in range(1, 4)] #This part is the Expression, it means that, for every iteration in the outer (second loop), 'for row in range(1, 4)', the whole loop would be executed and the output would be like this:
 # [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
-
-
 ```
 
 ## 'all()' Function and Generator Expression:
 
-```
+```python
 def is_prime(n):
     return n > 1 and all(n % d != 0 for d in range(2, n))
 print([n for n in range(20) if is_prime(n)])
-
-
 ```
 
 Let me explain this code:
@@ -522,12 +442,10 @@ Enumerate is a builtin python function, it takes an iterable (like a list or str
 Example:
 E:1
 
-```
+```python
 with open("data.txt", "r",  encoding="utf-8") as file:
     for number, line in enumerate(file, start=1):  #If I don't write start=1, the counter would start from zero
         print(number, line.strip())
-
-
 ```
 
 ## Tuples:
@@ -546,11 +464,9 @@ Empty `{}` is a dictionary, not a set.
 
 Dictionary Comprehension:
 
-```
+```python
 {k: v for x in group}	
 # Where 'k' is the Key name and 'v' is the key value
-
-
 ```
 
 Note: Comprehension is discussed in detail in the List Section
@@ -558,30 +474,24 @@ Note: Comprehension is discussed in detail in the List Section
 Examples:
 E:1
 
-```
+```python
 squares = {n: n * n for n in range(1, 6)}
 print(squares)
-
-
 ```
 
 E:2
 
-```
+```python
 marks = {"Ali": 72, "Sara": 91, "Omar": 48, "Hina": 85}
 passed = {name: mark for name, mark in marks.items() if mark >= 50}
-
-
 ```
 
 E:3
 
-```
+```python
 prices = {"tea": 2.0, "cake": 4.0}
 with_tax = {item: round(price * 1.1, 2) for item, price in prices.items()}
 print(with_tax)
-
-
 ```
 
 ## Sets:
@@ -590,11 +500,9 @@ Empty `{}` is a dictionary, not a set.
 
 Set Comprehension:
 
-```
+```python
 {x for x in group}
 #It is a single item like in list and in curly braces, like dictionary.
-
-
 ```
 
 Note: Comprehension is discussed in detail in the List Section
@@ -602,13 +510,11 @@ Note: Comprehension is discussed in detail in the List Section
 Examples:
 E:1
 
-```
+```python
 names = ["Ali", "Amna", "Sara", "Sana", "Salman"]
 firsts = {name[0] for name in names}
 print(sorted(firsts))
 # Without sorted(set), it would print the values in random order, the insertion order itself is also not preserved.
-
-
 ```
 
 ## zip() Function:
@@ -622,13 +528,11 @@ Zip returns the pairs in the form of tuples.
 Example:
 E:1
 
-```
+```python
 names = ["Ali", "Sara"]
 ages = [25, 22]
 # Pairs them up: ("Ali", 25) and ("Sara", 22)
 pairs = list(zip(names, ages))
-
-
 ```
 
 ## Variable Names:
@@ -646,42 +550,34 @@ Naming Conventions:
 Many Values to Multiple Variables:
 Python allows you to assign values to multiple variables in one line:
 
-```
+```python
 x, y, z = 1243, "Hi", 41
-
-
 ```
 
 Single value to Multiple Variables:
 
-```
+```python
 x = y = z = "Orange"
-
-
 ```
 
 Unpack a Collection:
 If you have a collection of values in a list, tuple etc. Python allows you to extract the values into variables. This is called unpacking.
 
-```
+```python
 fruits = ["apple", "banana", "cherry"]
-x, y, z = fruits # ///But if we do x,y,z,a = fruits, it would give error
+x, y, z = fruits # But if we do x,y,z,a = fruits, it would give error
 print(x)
 print(y)
 print(z)
-
-
 ```
 
 Global vs Local Variable:
 Normally, the variable created outside a particular function can be used in that function also and is global variable, but if a variable is created inside a function, it cannot be used outside it and it called Local Variable. In order to create a global variable inside a function, use the keyword "global" before it.
 i.e.,
 
-```
+```python
 global x
-x = "Yes/No"  # ///Noticed something.... We wrote the keyword before the identifier to let the interpreter know that now, we are dealing with the global variable. If the global variable existed before and we still assigned it some value, it would overwrite the previous one, otherwise it would create a new global variable. Good Catch :)
-
-
+x = "Yes/No"  # Noticed something.... We wrote the keyword before the identifier to let the interpreter know that now, we are dealing with the global variable. If the global variable existed before and we still assigned it some value, it would overwrite the previous one, otherwise it would create a new global variable. Good Catch :)
 ```
 
 ## Semi-Colon:
@@ -690,11 +586,9 @@ Python uses new lines to complete a command, as opposed to other programming lan
 But if we want to put multiple statements in single line, we can use semicolon between them.
 For example:
 
-```
-print("Hello World"); print ("HI")  # ///Correct
-print("Hello World") print("HI") # //Wrong
-
-
+```python
+print("Hello World"); print ("HI")  # Correct
+print("Hello World") print("HI") # Wrong
 ```
 
 ## Comment:
@@ -706,14 +600,12 @@ you can use a multiline string.
 Multiline
 Since Python will ignore string literals that are not assigned to a variable, you can add a multiline string (triple quotes) in your code, and place your comment inside it:
 
-```
+```python
 """
 This is a 
 Multiline string
 Trust me
 """
-
-
 ```
 
 ## Newline:
@@ -722,11 +614,9 @@ In Python, `\n` is used to generate a newline just as in cpp.
 
 ## To check Version of the interpreter:
 
-```
+```python
 import sys
 print (sys.version)
-
-
 ```
 
 ## Indentation:
@@ -734,30 +624,24 @@ print (sys.version)
 Python uses indentation to indicate a block of code. The number of spaces is up to you as a programmer, the most common use is four, but it has to be at least one.
 For example:
 
-```
+```python
 if 5 > 2:
     print("Five is greater")
-
-
 ```
 
 is not same as:
 
-```
+```python
 if 5 > 2:
 print("Five is greater")
-
-
 ```
 
 You have to use the same number of spaces in the same block of code, otherwise Python will give you an error:
 
-```
+```python
 if 5 > 2:
  print("Five is greater")
-    print("Five is really greater than 2") # //This is wrong because number of spaces in the same block are not the same
-
-
+    print("Five is really greater than 2") # This is wrong because number of spaces in the same block are not the same
 ```
 
 ## Type Casting:
@@ -766,12 +650,10 @@ If you want to specify the data type of a variable, this can be done with castin
 `str`, `int`, `float`
 For Example:
 
-```
+```python
 x = str(3) # : Here 3 is not 3, it is "3"; a string. 
 y = float(3) # : Here, 3 is 3.0
-z = int("Hy") # //This is wrong because Hy can never be an integer
-
-
+z = int("Hy") # This is wrong because Hy can never be an integer
 ```
 
 And this type-casting is for changing to datatype to a new one. Such as this integer is changed to string.
@@ -782,27 +664,23 @@ The thing inside the casting function must be a valid expression. Then Python at
 
 Conditionals have a very simple syntax, just write if, then the condition, colon. i.e,.
 
-```
+```python
 if 5 > 2 :
- print ("This condition is true. Pretty obvious") # ///Keep Indentation in mind
+ print ("This condition is true. Pretty obvious") # Keep Indentation in mind
 else : 
  print ("False")
-
-
 ```
 
 We can also use `or`, `and` etc just like we use `||` `&&` in cpp:
 
-```
+```python
 if name == "Ali" or name == "ali":
  print ("Welcome Sir! You are our special guest!!")
-elif name == "Ben" or name == "ben":          # ////Just as we use else if in c++ and elif in bash, we use elif in python.
+elif name == "Ben" or name == "ben":          # Just as we use else if in c++ and elif in bash, we use elif in python.
  print ("Are you BEN 10!!!!")
  print ("Just kidding...Sorry Sir...Come in!")
 else : 
  print ("Welcome " + name + " !!")
-
-
 ```
 
 ## Logical Operators:
@@ -810,27 +688,23 @@ else :
 We can use `'or'` and `'and'` etc as our logical operators just like we use `||` and `&&` in cplus plus
 i.e,
 
-```
+```python
 a,b = 10,20
-if not a > b:   # ///If a is not greater than b. But, we can simply use if a <= b
+if not a > b:   # If a is not greater than b. But, we can simply use if a <= b
  print("A is not greater than b")
-
-
 ```
 
-## Attribute '.**name**':
+## Attribute '.__name__':
 
 In Python, classes and functions automatically carry a `__name__` attribute that stores their name as a plain string.
 
 Example:
 E:1
 
-```
+```python
 a = 5
 print(type(a).__name__)
 # Output : 5
-
-
 ```
 
 ## repr() function:
@@ -849,14 +723,12 @@ While `str()` formats an object to look nice for end users, `repr()` formats it 
 Examples:
 E:1
 
-```
+```python
 text = "hello "  # Notice the trailing space
 print(text)        
 print(repr(text))
 # Output: hello 
 #         'hello '
-
-
 ```
 
 ## Try / Except (Exception Handling):
@@ -871,7 +743,7 @@ The message Python prints about an error. Read the last line first.
 Examples:
 E:1
 
-```
+```python
 quantity = input("How many do you want: ")
 try:
     quantity = int(quantity)
@@ -879,34 +751,28 @@ try:
 except ValueError:
     print("Invalid Choice! Insert an Integer")
 # If the user enters any number i.e, 3, it is converted to int 3. Otherwise, it raises valueerror, i.e, user enters 'hi'. It cannot be converted into int, so it raises valueError which is treated by our Except Code
-
-
 ```
 
 E:2
 One except for several errors:
 
-```
+```python
 for value in ["5", "x", None]:
     try:
         print(int(value))
     except (ValueError, TypeError) as error:
         print("Bad value:", repr(value), "->", type(error).__name__)
-
-
 ```
 
 Simpler Version:
 E:3
 
-```
+```python
 for value in ["5", "x", None]:
     try:
         print(int(value))
     except (ValueError, TypeError) as error:
         print(error)
-
-
 ```
 
 * `else`: Runs only when the try block had no error.
@@ -920,7 +786,7 @@ for value in ["5", "x", None]:
 Examples:
 E:4
 
-```
+```python
 text = "10"
 
 try:
@@ -934,8 +800,6 @@ finally:
 
 # Output: Good, got 10
 #         Done (always printed)
-
-
 ```
 
 Types of Errors:
@@ -951,7 +815,7 @@ Types of Errors:
 | `FileNotFoundError` | File does not exist | `open("no.txt")` | 
 | `AttributeError` | When the thing has no such method | `(5).upper()` | 
 
-```
+```python
 # Accurate Error handling and Prioritization:
 # E:5
 num = input ("Enter something: ")
@@ -967,29 +831,25 @@ except Exception:
 # 2. We have also written "ValueError as error". This statement copies the actual error statement in the variable error, it can be anything.
 # 3. We have written two except statements here, but the one closest to the error would be executed. In this case, the except statement 1 would be executed, but, if we encounter an error other than ValueError, Except statement 2 would be executed. We can write as many statements as we want, because it would make it easier for us to handle each error separately.
 # 4. If we remove the 'except ValueError' statement, the second one would be executed. 
-
-
 ```
 
 How to print Tracebacks safely:
 code:
 E:6
 
-```
+```python
 import traceback
 for value in ["5", "x", None]:
     try:
         print(int(value))
     except (ValueError, TypeError) as error:
         print(traceback.format_exc())
-
-
 ```
 
 'finally' runs even when the function returns early:
 E:7
 
-```
+```python
 def test():
     try:
         return "from try"
@@ -998,14 +858,12 @@ def test():
 print(test())
 # Output :	cleaning up
 #           from try
-
-
 ```
 
 Custom Errors:
 E:8
 
-```
+```python
 class InsufficientFundsError(Exception):
     """Raised when you try to take out too much money."""
 
@@ -1018,13 +876,11 @@ try:
     withdraw(100, 150)
 except InsufficientFundsError as error:
     print("Denied:", error)
-
-
 ```
 
 Custom Errors and Inheritance:
 
-```
+```python
 class AppError(Exception):
     pass
 
@@ -1044,8 +900,6 @@ except AppError:
     print("General app error")
 
 # Output : Specific: Name is empty
-
-
 ```
 
 Why is `'except Empty...'` block executed and `'except AppError'` block isn't ?
@@ -1066,7 +920,7 @@ It acts as a safety net. If the developer later adds another error class like `c
 E:9
 Re-raise, or chain with from, to keep the story
 
-```
+```python
 def read_age(text):
     try:
         return int(text)
@@ -1078,8 +932,6 @@ try:
 except ValueError as error:
     print(error)
     print("Because of:", repr(error.__cause__))
-
-
 ```
 
 Explanation:
@@ -1090,16 +942,14 @@ This code catches a confusing, low-level error and replaces it with a clearer on
 `assert` is a debugging tool that tests if a condition is True. If it is True, Python does nothing and moves on; if it is False, Python immediately crashes the program with an `AssertionError`.
 Syntax:
 
-```
+```python
 assert condition, "Optional error message"
-
-
 ```
 
 Examples:
 E:1
 
-```
+```python
 def average(numbers):
     assert len(numbers) > 0, "list must not be empty"
     print ("Asserted successfully")
@@ -1111,8 +961,6 @@ except AssertionError as error:
     print("Assertion failed:", error)
 
 # Output : Assertion failed: list must not be empty
-
-
 ```
 
 ## Function vs Methods:
@@ -1123,23 +971,19 @@ except AssertionError as error:
   So, this method is just like the functions created inside the class which we have studied in cpp. But there is one difference:
   The `self` Parameter: In C++, the pointer to the current object (`this`) is implicit. You don't have to write it in your parameter list. In Python, you must explicitly include `self` (or whatever name you choose, though `self` is standard) as the first parameter in the method definition so the object can reference itself.
 
-```
+```cpp
 class Dog {
 public:
     void bark() { // 'this' is implicit
         cout << "Woof" << endl;
     }
 };
-
-
 ```
 
-```
+```python
 class Dog:
-    def bark(self): # //Self must be explicitly stated
+    def bark(self): # Self must be explicitly stated
         print ("Woof")
-
-
 ```
 
 ## lower() method:
@@ -1148,57 +992,47 @@ In Python, `lower()` is a string method that returns a new string with all upper
 
 example:
 
-```
+```python
 name = "Ben"
-if name.lower() == "ben" :  # ///In this way if the user enters Ben or BEN or bEn, it is treated as ben which makes the code clean for us
+if name.lower() == "ben" :  # In this way if the user enters Ben or BEN or bEn, it is treated as ben which makes the code clean for us
     print ("You are Ben")
-
-
 ```
 
 Compare this to:
 
-```
+```python
 if name == "ben" or name == "Ben" or name == "BEN" :
     print ("You are Ben")
-
-
 ```
 
 ## Some Libraries:
 
 Well.. Right now I don't know much about the python libraries, but I have learned a couple of them.
 
-1.
+1. 
 
-```
+```python
 import os
-os.system("clear")   # ////It clears the terminal in a python system
-
-
+os.system("clear")   # It clears the terminal in a python system
 ```
 
-2.
+2. 
 
-```
+```python
 import time
-time.sleep(x) # ////Replace x with any number and everything else is pretty self explanatory
-
-
+time.sleep(x) # Replace x with any number and everything else is pretty self explanatory
 ```
 
-3.
+3. 
 
-```
+```python
 import platform
-os.system("cls" if platform.system() == "Windows" else "clear")    # ///Clears the terminal on both windows and linux   
-
-
+os.system("cls" if platform.system() == "Windows" else "clear")    # Clears the terminal on both windows and linux   
 ```
 
 ## Switch Case in python:
 
-```
+```python
 match order:
 
     case 1:
@@ -1217,13 +1051,11 @@ match order:
         order = orders[3]
         price = prices[3]
 
-    case _:                      # ///Default case
+    case _:                      # Default case
         print("Invalid Choice!")
         print("Please put a number between 1 - 8")
         print("Thank you :)")
         exit()
-
-
 ```
 
 ## File Handling:
@@ -1247,51 +1079,43 @@ Common modes:
 
 1. Opening a file
 
-```
+```python
 file = open("example.txt", "r")
-
-
 ```
 
 2. Reading a file
 
 Read the entire file:
 
-```
+```python
 file = open("example.txt", "r")
 content = file.read()
 print(content)
 file.close()
-
-
 ```
 
 Read one line:
 
-```
+```python
 file = open("example.txt", "r")
 line = file.readline()
 print(line)
 file.close()
-
-
 ```
 
 Read all lines into a list:
 
-```
+```python
 file = open("example.txt", "r")
 lines = file.readlines()
 print(lines)
 file.close()
-
-
 ```
 
 3. Using `with` — recommended
    The `with` statement automatically closes the file:
 
-```
+```python
 with open("example.txt", "r") as file:
     content = file.read()
     print(content)
@@ -1304,49 +1128,39 @@ with open("example.txt", "r") as file:
 # We can also read a single line from the file:
   contentLine = file.readline()
 # readline() reads one line each time you call it
-
-
 ```
 
 Example:
 
-```
+```python
 with open("poem.txt", encoding="utf-8") as file:
     first = file.readline()
     second = file.readline()
 print(repr(first), repr(second))   #See the repr function for more details
 # Output: 'Roses are red\n' 'Violets are blue\n'
-
-
 ```
 
 Using Enumerate function: #See the Enumerate function section for more details
 
-```
+```python
 with open("data.txt", encoding="utf-8") as file:
     for number, line in enumerate(file, start=1):
         print(number, line.strip())
-
-
 ```
 
-```
+```python
 from pathlib import Path
 path = Path("poem.txt")
 print(path.suffix)     #suffix: something that comes after something, path.suffix prints the file extension
 print(path.stem)       #It prints the file name without extension 
-
-
 ```
 
 To Open any file, read the entire file as one giant string, and automatically close the file:
 
-```
+```python
 from pathlib import Path
 path = Path("poem.txt")
 print(path.read_text(encoding="utf-8").splitlines())
-
-
 ```
 
 `encoding="utf-8"` ensures special characters (like emojis, accents, or non-English scripts) are decoded properly instead of crashing on different operating systems.
@@ -1367,22 +1181,18 @@ Why use `.splitlines()` instead of `.split("\n")`?
 
 4. Writing to a file
 
-```
+```python
 with open("example.txt", "w") as file:
     file.write("Hello, Python!")
-
-
 ```
 
 `"w"` overwrites existing content.
 
 5. Appending to a file
 
-```
+```python
 with open("example.txt", "a") as file:
     file.write("\nThis is a new line.")
-
-
 ```
 
 `"a"` adds content to the end without deleting existing content.
@@ -1390,12 +1200,10 @@ with open("example.txt", "a") as file:
 6. Reading line by line
    This is useful for large files:
 
-```
+```python
 with open("example.txt", "r") as file:
     for line in file:
         print(line.strip())
-
-
 ```
 
 `strip()` removes the newline and extra whitespace around the line.
@@ -1403,7 +1211,7 @@ with open("example.txt", "r") as file:
 7. Checking if a file exists
    Using `pathlib`:
 
-```
+```python
 from pathlib import Path
 file = Path("example.txt")
 
@@ -1411,13 +1219,11 @@ if file.exists():
     print("File exists")
 else:
     print("File does not exist")
-
-
 ```
 
 Quick example
 
-```
+```python
 # Write
 with open("students.txt", "w") as file:
     file.write("Ali\nSara\nAhmed")
@@ -1430,6 +1236,4 @@ with open("students.txt", "r") as file:
 # Append
 with open("students.txt", "a") as file:
     file.write("\nZain")
-
-
 ```
