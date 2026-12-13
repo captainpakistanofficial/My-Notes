@@ -1247,21 +1247,24 @@ The grouping of related functions, attributes and other related data into a sing
 * This technique of grouping of related functions, attributes and other related data into a container is known as **Encapsulation**.
 * The hiding of the messy details is called **Abstraction** (We'll discuss it later, in detail).
 * Polymorphism is the ability of different objects to respond to the same command in their own unique way (for example, telling a Dog, Cat, and Duck to .speak(), and getting a bark, a meow, and a quack).
+* Passing down attributes and methods from a parent class to a child class is called **Inheritance**.
+* A function that belongs to a class is known as **method** of that class.
+* A reference to the current object calling the method is called **self**. It means that **self** has the actual memory address of the object calling a method.
 
-*There is not need to be worried if you don't get it now, just continue reading these notes and everything will be crystal-clear (Inshallah!)*
+*There is no need to be worried if you don't get it now, just continue reading these notes and everything will be crystal-clear (Inshallah!)*
 
 
 Examples:
 E:1
 ```python
 class Animal:
-    def speak(self):
+    def speak(self):    # This is a *method* and *self* is the reference to the object
         print ("Hi! I am a talking animal, isn't it WONDERFUL!!")    #Well, seriously, I don't know how an animal speaks, anyways..
     
     #If you already know python more than me and wondering why haven't I created a constructor, please be patient, the constructor would be discussed later
 
 animal1 = Animal()  #Fun fact: If you don't put () here, then animal1 would not be an object, rather it would become the alias or nickname of the class Animal.
-animal.speak()
+animal1.speak()
 ```
 Output:
 `Hi! I am a talking animal, isn't it WONDERFUL!!`
