@@ -1237,3 +1237,32 @@ with open("students.txt", "r") as file:
 with open("students.txt", "a") as file:
     file.write("\nZain")
 ```
+
+
+## Object Oriented Programming (OOP):
+
+The grouping of related functions, attributes and other related data into a single container, then managing relationship between multiple containers, hiding messy details and handling different forms is known as OOP.
+* The Container/blueprint is the **Class**
+* The live instance of that **Class** is called **Object**. i.e., A car has an engine, four wheels, a metallic frame and seats etc, it's a **class**, and the actual cars that really exist, like 'Toyota Fortuner' or 'Honda Civic' are the **objects** of this class. It means that they are built on this blueprint.
+* This technique of grouping of related functions, attributes and other related data into a container is known as **Encapsulation**.
+* The hiding of the messy details is called **Abstraction** (We'll discuss it later, in detail).
+* Polymorphism is the ability of different objects to respond to the same command in their own unique way (for example, telling a Dog, Cat, and Duck to .speak(), and getting a bark, a meow, and a quack).
+*There is not need to be worried if you don't get it now, just continue reading these notes and everything will be crystal-clear (Inshallah!)*
+
+
+Examples:
+E:1
+```python
+class Animal:
+    def speak(self):
+        print ("Hi! I am a talking animal, isn't it WONDERFUL!!")    #Well, seriously, I don't know how an animal speaks, anyways..
+    
+    #If you already know python more than me and wondering why haven't I created a constructor, please be patient, the constructor would be discussed later
+
+animal1 = Animal()  #Fun fact: If you don't put () here, then animal1 would not be an object, rather it would become the alias or nickname of the class Animal.
+animal.speak()
+```
+Output:
+`Hi! I am a talking animal, isn't it WONDERFUL!!`
+
+
