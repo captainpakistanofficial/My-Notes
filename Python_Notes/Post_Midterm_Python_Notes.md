@@ -54,15 +54,16 @@ print (Animal.species)  # As species is a class attribute, we can print it direc
 print (animal1.species)
 print (animal2.species)
 print (animal1.species)
-
 ```
+
 Output:
 ```python
 Canis lycaon
 Canis lycaon
 Allium Cepa
 Canis Lycaon
-        ```
+```
+
 In the statement `animal2.species = "Allium Cepa"`, the species of only one object is changed. But, if you want to change that name for all objects, type this `Animal.species = "Allium Cepa"`. Now if we do this:
 ```python
 print (animal1.species)
