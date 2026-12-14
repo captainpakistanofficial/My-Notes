@@ -1476,4 +1476,53 @@ pirint (student2.marks) # What do you think the output would be?
 ```
 Output: `[]` Perfect!
 
+### Encapsulation
+The grouping of related functions, attributes and other related data into a single container and managing who can access it.
 
+* Public: Everyone can directly access it, i.e., `name`
+* Protected: Everyone can still access it, but this time with an underscore, i.e., `_name`. WOW! WHAT A SAFETY MEASURE!!!
+* Private: Lo and Behold! This time we are putting two underscores behind it, `__name`, and the Python changes its name, so it is harder to use by accident. Finally ... something.
+Here is a quick Example:
+
+E:12
+```python
+class Agents:
+    def __init__ (self, name, pin, secret):
+        self.name = name
+        self._pin = pin
+        self.__secret = secret
+
+agent_1 = Agents ("Ali", 3982, "I am batman")
+```
+Now, let's print each attribute:
+`print(agent_1.name)` gives `Ali`
+`print(agent_1._pin)` gives `3982`
+`print(agent_1.__secret)` would give this error `AttributeError: 'Agents' object has no attribute '__secret'` 
+
+How to access it then? Use this ninja technique:
+`print (object_name._ClassName__attribute_name)`, in our case, it would be:
+`print (agent_1._Agents__secret)`
+Output: `I am batman` 
+
+#### Setters / Getters
+Setters are used to initialize or update private attributes (others too, ofcourse) and getters are used to get their value.
+
+**Examples**
+E:13
+```python
+class Agents:
+    def __init__ (self, name, pin, secret):
+        self.name = name
+        self._pin = pin
+        self.set_secret (secret)    # Here we have called the setter method.
+    
+    def set_secret (self, secret):  # This method not only gives value to the attributes but can also
+        self.__secret = secret      # be used to check the provided value for errors
+
+    def get_secret (self):
+        return self.__secret
+
+agent_1 = Agents ("Ali", 3982, "I am batman")
+print (agent_1.get_secret())
+```
+Output: `I am batman`
