@@ -218,9 +218,8 @@ E:11
 ```python
 class Students:
     def __init__ (self, name):
-        marks = []
         self.name = name
-        self.marks = marks
+        self.marks = []
 
 student1 = Students("Aariz")
 student1.marks.append(31)
