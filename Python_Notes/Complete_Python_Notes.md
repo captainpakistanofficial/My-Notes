@@ -1304,10 +1304,10 @@ print (animal1.species)
 ```
 Output:
 ```python
-        Canis lycaon
-        Canis lycaon
-        Allium Cepa
-        Canis Lycaon
+Canis lycaon
+Canis lycaon
+Allium Cepa
+Canis Lycaon
         ```
 In the statement `animal2.species = "Allium Cepa"`, the species of only one object is changed. But, if you want to change that name for all objects, type this `Animal.species = "Allium Cepa"`. Now if we do this:
 ```python
