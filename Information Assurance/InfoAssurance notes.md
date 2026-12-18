@@ -78,7 +78,7 @@ It is aligned with NIST SP 800-61
 * Media and PR-communications handling
 * Cross-sector sharing via US-CERT/ISAC portals
 
-### Attach Vectors Covered
+### Attack Vectors Covered
 * External/removable media attacks
 * Attrition (brute force, Dos/DDoS)
 * Web-based attacks (SQL Injection, XSS, SSRF)
