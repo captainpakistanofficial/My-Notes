@@ -76,7 +76,7 @@ It is aligned with NIST SP 800-61
 * Media and PR-communications handling
 * Cross-sector sharing via US-CERT/ISAC portals
 
-### Attach Vectors Covered
+### Attack Vectors Covered
 * External/removable media attacks
 * Attrition (brute force, Dos/DDoS)
 * Web-based attacks (SQL Injection, XSS, SSRF)
@@ -117,7 +117,7 @@ It provides practical guidance on 'how' the steps should be taken.
 ITIL is used by IT managers, help desk teams, and system administrators to keep daily tech services running smoothly.
 
 #### Handling a Major Website Outage:
-An e-commerce site crashes during a big sale. ITIL’s Incident Management process helps the team log the issue, alert the right engineers, restore the site quickly, and later run a Problem Management review to make sure it doesn't happen again.
+An e-commerce site crashes during a big sale. ITIL’s Incident Management process helps the team log the issue, alert the right engineers, restore the site quickly, and later run a `Problem Management review` to make sure it doesn't happen again.
 
 #### Rolling Out a Software Update:
 The process of updating an existing software which is being used by a number of employees can be done swiftly using the ITIL principles (`Change enablement process`).
