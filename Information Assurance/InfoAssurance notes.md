@@ -32,6 +32,8 @@ It is aligned with NIST SP 800-61
 * Sanitize affected systems
 * Rebuild from known-good state
 * Verify IOCs cleared
+  (IOC | Indicator of Compromise is digital evidence left behind on a computer or network
+  that tells you a cyberattack has already happened or is happening right now.)
 * Update threat signatures
 
 #### 5. Recovery
