@@ -86,6 +86,7 @@ It is aligned with NIST SP 800-61
 * Impersonation, improper usage, supply chain
 
 
+
 ## COBIT
 (Control Objectives for Information and Related Technologies)
 COBIT is a framework focused on IT governance, 'the rules and oversight' for how a business manages its technology. It helps the executives and managers ensure that IT is aligned with the company's overall goals and objectives.
