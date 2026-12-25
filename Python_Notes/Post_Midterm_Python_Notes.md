@@ -280,3 +280,267 @@ agent_1 = Agents ("Ali", 3982, "I am batman")
 print (agent_1.get_secret())
 ```
 Output: `I am batman`
+
+
+
+## Inheritance
+In Inheritance, the child class inherits all the characteristics (attributes) of parent class and also has some of its own attributes.
+(Just like US! By the way, we don't inherit all the characteristics from our parents, but, that's a debate of genetics...)
+
+### Parent class (base class, superclass)
+Parent class is literally the **Parent**.
+Other classes inherit from it.
+
+### Child class (derived class, subclass)
+The new class that inherits from the Parent.
+
+### Override
+Write a method in the child with the same name as the parent's, to replace it.
+
+Examples:
+E:1
+```python
+class Animal:
+    pass
+
+class Wolf(Animal): #Wolf is the child, Animal is the parent class
+    pass
+
+W1 = Wolf()
+print (isinstance (W1, Animal)) #It will print True, because Class Wolf inherits from Animal, so its object
+                                #will also be an object of the class Animal
+
+print (isinstance (W1, Wolf))   #It will print True
+print (issubclass (Wolf, Animal))   #is_subclass tells whether Wolf is the child class of Animal or not
+
+```
+Output:
+```python
+True
+True
+True
+```
+
+E:2
+```python
+class Animal:
+    def speak(self):
+        print ("Ummm...Hello......I don't know what to say actually.....")  #Poor Animal :(
+
+class Wolf (Animal):
+    pass
+
+Wolf1 = Wolf()
+Wolf1.speak()   #We can easily access the methods of parent class in the child class
+```
+
+Output: `Ummm...Hello......I don't know what to say actually.....`
+
+#### Overriding
+E:3 Overriding or Method Overriding | When we create a method in a child class with same name as in the parent class, the object of the child class runs the method of child class itself when called
+```python
+class Animal:
+    def speak(self):
+        print ("Ummm...Hello......I don't know what to say actually.....")
+
+class Wolf(Animal):
+    def speak(self):
+        print ("I am an Alpha Wolf! Awoooo")
+
+Animal1 = Animal()
+Animal1.speak()
+
+Wolf1 = Wolf()
+Wolf1.speak()
+```
+
+Output:
+```python
+Ummm...Hello......I don't know what to say actually.....
+I am an Alpha Wolf! Awoooo
+```
+
+E:4 We can add new methods in the child class as well
+```python
+class Wolf (Animal):
+    def speech(self):
+        print ("Peace be upon the Commander of the Faithful, Mola Ali as")
+
+Wolf2 = Wolf()
+Wolf2.speech()
+```
+
+Output: `Peace be upon the Commander of the Faithful, Mola Ali as`
+
+#### __mro__ AND __bases__
+E:5 What is `__mro__` and `__bases__`
+`MRO` stands for Method Resolution Order. It is actually the order in which the methods are searched and executed. It means that whenever we call a method, it searchesit in a particular parttern and when it encounters the first method, it executes it.
+`Bases` tells who is the parent.
+
+```python
+print (Wolf.__mro__)
+print (Wolf.__bases__)
+
+```
+
+Output:
+```python
+(<class '__main__.Wolf'>, <class '__main__.Animal'>, <class 'object'>)
+(<class '__main__.Animal'>,)
+```
+
+Explanation:
+This is how the overriding works. Because our interpreter looks for methods in this order. First it looks it the class whose object is calling the method, then it searches in the parent class and then grand parents (if they exist).
+
+#### Grandchild
+E:6
+```python
+class Animal:
+    def speak(self):
+        print ("Ummm...Hello......I don't know what to say actually.....")
+
+    def color(self):
+        print ("It depends on which animal are you talking about")
+
+class Wolf(Animal):
+    def speak(self):
+        print ("I am an Alpha Wolf! Awoooo")
+
+class Cub(Wolf):    #Here Cub is the grandchild of Class Animal and direct child of Class Wolf. It can
+    pass            #use the methods of both classes
+
+
+cub1 = Cub()
+cub1.color()
+cub1.speak()    #Interesting fact! It prioritizes the methods of its parent class over grand parent class whenever overriding happens
+                #This is practical example of Method Resolution Order
+```
+
+Output:
+```python
+It depends on which animal are you talking about
+I am an Alpha Wolf! Awoooo
+```
+
+#### super()
+E:7 What if you want to access the parent's version of that method:
+```python
+class Animal:
+    def __init__ (self, name):
+        self.name = name
+    def speak(self):
+        print ("Ummm...Hello......I don't know what to say actually.....")
+
+class Wolf(Animal):
+    def __init__ (self, name, breed):
+        self.breed = breed
+        super().__init__(name)  #Using the super() method, we have called the constructor of the parent class.
+                                #We can do the same with other methods as well
+
+    def speak(self):
+        super().speak()     #Here we have called the speak method of the parent class. Look at the output!
+        print ("I am an Alpha Wolf! Awoooo")
+
+    def introduction(self):
+        print("I am ", self.name)
+
+Wolf3 = Wolf("Alpha 01", "Eurasian Wolf")
+Wolf3.speak()
+Wolf3.introduction()
+```
+
+Output:
+```python
+Ummm...Hello......I don't know what to say actually.....
+I am an Alpha Wolf! Awoooo
+I am  Alpha 01
+```
+
+#### Multiple Inheritance
+E:8
+```python
+class Wolf():
+    def __init__ (self, name = "Aplha" , breed = None):
+        self.breed = breed
+        self.name = name
+
+    def speak(self):
+        print ("I am an Alpha Wolf! Awoooo")
+
+    def introduction(self):
+        print("I am ", self.name)
+
+
+class Tiger():
+    def __init__ (self, name = "Max", breed = None):
+        self.breed = breed
+        self.name = name
+
+    def speak(self):
+        print ("I am a Tiger, that's all")
+
+    def introduction(self):
+        print("I am ", self.name)
+
+class Unknown(Wolf, Tiger):
+    pass
+
+animal1 = Unknown()
+animal1.speak()
+```
+
+Output: `I am an Alpha Wolf! Awoooo`
+The speak function of Class Wolf is executed because its name comes first during class creation `class Unknown(Wolf, Tiger)`. If we had placed the Tiger first, then the Tiger's method would have been executed.
+Let's check the MRO of this class:
+
+`(<class '__main__.Unknown'>, <class '__main__.Wolf'>, <class '__main__.Tiger'>, <class 'object'>)`
+Wolf comes first because its name comes first during class creation. I hope you got it.
+
+
+#### The Diamond Problem
+          Animal
+         /      \
+       Wolf     Dog
+         \      /
+          WolfDog
+
+Suppose a child class has two parents and those parent classes inherit from a single grandparent class.
+Now imagine that both the parent classes and the grandparent class have a method `speak()` and we call the speak method from the object of class WolfDog, how would it solve this problem? Which class's method would it call?
+Actually, we have already encountered and solved this problem. Remember the MRO. It solves the problem. It tells us which class gets priority and thus the methods are searched and executed in that order.
+E:9
+```python
+class Animal:
+    def __init__ (self, name):
+        self.name = name
+    def speak(self):
+        print ("Ummm...Hello......I don't know what to say actually.....")
+
+class Wolf(Animal):
+    def __init__ (self, name, breed):
+        self.breed = breed
+        super().__init__(name)
+
+    def speak(self):
+        print ("I am an Alpha Wolf! Awoooo")
+
+    def introduction(self):
+        print("I am ", self.name)
+
+
+class Dog(Animal):
+
+    def speak(self):
+        print (".......")
+
+    def introduction(self):
+        print("Name's ", self.name)
+
+class WolfDog (Wolf, Dog):
+    pass
+
+wolfdog_1 = WolfDog ("Killer Wolf", "Asian Wolf")
+wolfdog_1.speak()
+```
+
+Output: `I am an Alpha Wolf! Awoooo`
+
